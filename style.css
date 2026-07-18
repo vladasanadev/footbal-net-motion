@@ -1,0 +1,114 @@
+:root {
+  --paper: #f4f1ea;
+  --ink: #101010;
+  --blue: #1745d1;
+  --yellow: #ffd928;
+  --line: rgba(16, 16, 16, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Manrope", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, a { color: inherit; font: inherit; }
+button { cursor: pointer; }
+
+.page {
+  min-height: 100svh;
+  padding: 22px 28px 18px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.topbar, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+.wordmark { font-family: "Manrope", sans-serif; font-size: 14px; font-weight: 800; letter-spacing: -.05em; text-decoration: none; }
+.edition { margin: 0 0 0 98px; }
+.sound-button { border: 0; background: none; padding: 0; font-family: inherit; font-size: inherit; letter-spacing: inherit; }
+.sound-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border: 1.5px solid var(--ink); border-radius: 50%; vertical-align: -1px; }
+.sound-button[aria-pressed="true"] .sound-dot { background: var(--blue); border-color: var(--blue); }
+
+.hero {
+  width: min(1250px, 100%);
+  min-height: 0;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: .82fr 1.35fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 86px);
+}
+
+.hero-copy { position: relative; z-index: 2; padding-bottom: 15px; }
+.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 21px; font: 500 10px/1 "DM Mono", monospace; letter-spacing: .08em; }
+.eyebrow span { width: 7px; height: 7px; background: var(--yellow); border: 1px solid var(--ink); border-radius: 50%; }
+h1 { margin: 0; font-size: clamp(52px, 6.05vw, 94px); font-weight: 800; letter-spacing: -.085em; line-height: .89; }
+h1 em { color: var(--blue); font-style: normal; }
+.intro { margin: 30px 0 0; font-size: 12px; font-weight: 600; line-height: 1.75; letter-spacing: -.02em; }
+
+.net-stage {
+  position: relative;
+  width: min(100%, 730px);
+  aspect-ratio: 1.21;
+  justify-self: end;
+  touch-action: none;
+}
+
+canvas { position: absolute; inset: 6.5% 3.2% 5.5% 3.2%; width: 93.6%; height: 88%; z-index: 1; }
+.net-frame { position: absolute; inset: 2% 0 0; border: 3px solid var(--ink); z-index: 0; pointer-events: none; }
+.net-frame::after { content: ""; position: absolute; inset: 12px; border: 1px solid var(--ink); opacity: .22; }
+
+.stage-label { position: absolute; z-index: 3; font: 500 9px/1 "DM Mono", monospace; letter-spacing: .08em; white-space: nowrap; }
+.stage-label--top { top: calc(2% - 19px); left: 1px; }
+.stage-label--bottom { bottom: calc(5.5% - 17px); right: 1px; }
+.instruction { position: absolute; right: 17px; bottom: 17px; z-index: 3; margin: 0; font: 500 8px/1 "DM Mono", monospace; letter-spacing: .08em; }
+
+.throw-button {
+  position: absolute;
+  z-index: 4;
+  left: -22px;
+  bottom: 17%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  background: var(--yellow);
+  padding: 9px 13px 9px 10px;
+  font: 500 9px/1 "DM Mono", monospace;
+  letter-spacing: .07em;
+  transition: transform .2s ease, background .2s ease;
+}
+.throw-button:hover { background: var(--blue); color: white; transform: translate(3px, -3px); }
+.throw-button__icon { display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid currentColor; border-radius: 50%; font-size: 12px; }
+
+.footer { align-self: end; padding-top: 15px; border-top: 1px solid var(--line); }
+.footer p { margin: 0; }
+.footer span { display: inline-block; color: var(--blue); font-size: 14px; transform: translateY(1px); }
+
+@media (max-width: 760px) {
+  .page { padding: 18px 17px 14px; }
+  .edition { display: none; }
+  .hero { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 38px; padding: 54px 0 27px; }
+  .hero-copy { padding: 0; }
+  .net-stage { width: 100%; align-self: center; }
+  .throw-button { left: -7px; }
+  .footer { font-size: 8px; }
+  .instruction { display: none; }
+}
